@@ -2,8 +2,9 @@
 name: Bug report
 about: Some thing is not working
 title: "[BUG]"
-labels: ''
+labels: Idea
 assignees: bastheprogramer
+type: Bug
 
 ---
 

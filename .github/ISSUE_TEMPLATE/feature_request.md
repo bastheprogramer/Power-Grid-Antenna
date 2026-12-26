@@ -4,6 +4,7 @@ about: I want something in the mod
 title: "[IDEA]"
 labels: Idea
 assignees: bastheprogramer
+type: Feature
 
 ---
 
