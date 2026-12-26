@@ -1,19 +1,24 @@
 package com.vsdguzman.powergridantenna.Electricity.AntennaController;
 
+import com.simibubi.create.foundation.blockEntity.SmartBlockEntityTicker;
+import com.vsdguzman.powergridantenna.core.Antenna;
+import com.vsdguzman.powergridantenna.core.AntennaRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
-import org.patryk3211.powergrid.electricity.base.ElectricBlock;
 import org.patryk3211.powergrid.electricity.base.HorizontalElectricBlock;
 import org.patryk3211.powergrid.electricity.base.IDecoratedTerminal;
 import org.patryk3211.powergrid.electricity.base.TerminalBoundingBox;
@@ -68,8 +73,33 @@ public class AntennaControllerBlock extends HorizontalElectricBlock implements I
         return new AntennaControllerBlockEntity(blockPos, blockState);
     }
 
+
+
+    @Override
+    public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean moved) {
+        super.onRemove(state, world, pos, newState, moved);
+        if (!world.isClientSide() && state.getBlock() != newState.getBlock()) {
+            AntennaRegistry antennaRegistry = AntennaRegistry.get(world);
+            Antenna antenna = antennaRegistry.getAntennaFromPosition(pos);
+            if (antenna != null) {
+                antennaRegistry.unregisterAntenna(antenna);
+            }
+        }
+    }
+
     @Override
     public void appendProperties(ItemStack itemStack, Player player, List<Component> list) {
 
+    }
+
+    @Nullable
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(
+            Level level,
+            BlockState state,
+            BlockEntityType<T> type
+    ) {
+        // Don't delete this black magic and it won't work. I don't know why, but it works.
+        return new SmartBlockEntityTicker<>();
     }
 }

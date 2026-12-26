@@ -2,6 +2,7 @@ package com.vsdguzman.powergridantenna.core;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
 
 import java.util.List;
 
@@ -42,6 +43,9 @@ public class AntennaRegistry {
             }
         }
         return null;
+    }
+    public static AntennaRegistry get(Level level) {
+        return level.getData(ModAttachments.ANTENNA_REGISTRY);
     }
 
     public List<Antenna> getTransmitters() {

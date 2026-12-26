@@ -3,5 +3,8 @@
 
   "powergridantenna.configuration.title": "Power Grid Antenna Configs",
   "powergridantenna.configuration.section.powergridantenna.common.toml": "Power Grid Antenna Configs",
-  "powergridantenna.configuration.section.powergridantenna.common.toml.title": "Power Grid Antenna Configs"
+  "powergridantenna.configuration.section.powergridantenna.common.toml.title": "Power Grid Antenna Configs",
+
+  "powergridantenna.transceiver_mode.receiver": "Receiver",
+  "powergridantenna.transceiver_mode.transmitter": "Transmitter"
 }

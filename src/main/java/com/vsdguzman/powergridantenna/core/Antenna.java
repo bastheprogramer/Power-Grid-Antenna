@@ -12,7 +12,7 @@ public class Antenna {
     public double signal;
     public boolean directional;
     public float directionAngle;
-    public float frequencyKHz;
+    public double frequencyKHz;
     public int girderHeight;
 
     public static final Codec<Antenna> CODEC = RecordCodecBuilder.create(instance ->
@@ -22,12 +22,12 @@ public class Antenna {
                     Codec.DOUBLE.fieldOf("signal").forGetter(a -> a.signal),
                     Codec.BOOL.fieldOf("directional").forGetter(a -> a.directional),
                     Codec.FLOAT.fieldOf("direction_angle").forGetter(a -> a.directionAngle),
-                    Codec.FLOAT.fieldOf("frequency_khz").forGetter(a -> a.frequencyKHz),
+                    Codec.DOUBLE.fieldOf("frequency_khz").forGetter(a -> a.frequencyKHz),
                     Codec.INT.fieldOf("girder_height").forGetter(a -> a.girderHeight)
             ).apply(instance, Antenna::new)
     );
 
-    public Antenna(BlockPos position, boolean isTransmitter, double signal, boolean directional, float directionAngle, float frequencyKHz, int girderHeight) {
+    public Antenna(BlockPos position, boolean isTransmitter, double signal, boolean directional, float directionAngle, Double frequencyKHz, int girderHeight) {
 
         this.position = position;
         this.isTransmitter = isTransmitter;
@@ -37,9 +37,19 @@ public class Antenna {
         this.frequencyKHz = frequencyKHz;
         this.girderHeight = girderHeight;
     }
+    public Antenna(BlockPos position) {
+        this.position = position;
+        this.isTransmitter = false;
+        this.signal = 0.0;
+        this.directional = false;
+        this.directionAngle = 0.0f;
+        this.frequencyKHz = 0.0f;
+        this.girderHeight = 10;
+    }
+
 
     double distanceTo(Antenna other) {
-        return this.position.distSqr(other.position);
+        return Math.sqrt(this.position.distSqr(other.position));
     }
 
     double calculateHightGain() {
@@ -80,8 +90,8 @@ public class Antenna {
     }
 
     double transmitTo(Antenna other) {
-        if (!this.isTransmitter || !other.isTransmitter) {
-            return 0.0; // Cannot transmit if this antenna is not a transmitter
+        if (!this.isTransmitter || other.isTransmitter) {
+            return 0.0;
         }
         return (
                 this.signal *
@@ -90,6 +100,10 @@ public class Antenna {
                         this.calculateFrequencyBlend(other) *
                         other.calculateDirectionalGain(this)
                 );
+    }
+
+    public void setTransmitting(boolean transmitting) {
+        this.isTransmitter = transmitting;
     }
 }
 /*

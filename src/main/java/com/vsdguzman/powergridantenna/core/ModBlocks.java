@@ -2,6 +2,7 @@ package com.vsdguzman.powergridantenna.core;
 
 import com.vsdguzman.powergridantenna.Electricity.AntennaController.AntennaControllerBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -18,7 +19,10 @@ public class ModBlocks {
     public static final DeferredBlock<AntennaControllerBlock> ANTENNA_CONTROLLER =
             BLOCKS.register(
                     ANTENNA_CONTROLLER_REGISTRY_NAME,
-                    () -> new AntennaControllerBlock(BlockBehaviour.Properties.of())
+                    () -> new AntennaControllerBlock(BlockBehaviour.Properties.of()
+                            .pushReaction(PushReaction.BLOCK)
+                            .destroyTime(5.0f)
+                            .explosionResistance(10.0f))
             );
 
     public static void register(IEventBus eventBus) {
