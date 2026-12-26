@@ -1,13 +1,7 @@
 {
-  "itemGroup.powergridantenna": "Example Mod Tab",
-  "block.powergridantenna.example_block": "Example Block",
-  "item.powergridantenna.example_item": "Example Item",
+  "itemGroup.powergridantenna": "Power Grid Antenna",
 
   "powergridantenna.configuration.title": "Power Grid Antenna Configs",
   "powergridantenna.configuration.section.powergridantenna.common.toml": "Power Grid Antenna Configs",
-  "powergridantenna.configuration.section.powergridantenna.common.toml.title": "Power Grid Antenna Configs",
-  "powergridantenna.configuration.items": "Item List",
-  "powergridantenna.configuration.logDirtBlock": "Log Dirt Block",
-  "powergridantenna.configuration.magicNumberIntroduction": "Magic Number Text",
-  "powergridantenna.configuration.magicNumber": "Magic Number"
+  "powergridantenna.configuration.section.powergridantenna.common.toml.title": "Power Grid Antenna Configs"
 }
