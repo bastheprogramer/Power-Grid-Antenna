@@ -2,7 +2,7 @@
 name: Feature request
 about: I want something in the mod
 title: "[IDEA]"
-labels: ''
+labels: Idea
 assignees: bastheprogramer
 
 ---

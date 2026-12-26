@@ -3,7 +3,7 @@ name: Bug report
 about: Some thing is not working
 title: "[BUG]"
 labels: ''
-assignees: ''
+assignees: bastheprogramer
 
 ---
 
