@@ -17,7 +17,7 @@ public class Config {
 
     public static final ModConfigSpec.DoubleValue NOISE_STDDEV = BUILDER
                     .comment("The standard deviation of the noise in the signal strength.")
-                    .defineInRange("noise_stddev", 0.5, 0.0, 10.0);
+                    .defineInRange("noise_stddev", 1, 0.0, 10.0);
 
     public static final ModConfigSpec.DoubleValue HEIGHT_GAIN_PER_RADIATOR = BUILDER
                     .comment("The percent gain in signal strength per radiator beam block.")
@@ -25,7 +25,7 @@ public class Config {
 
     public static final ModConfigSpec.IntValue MINIMUM_RADIATOR_HEIGHT = BUILDER
                     .comment("The minimum radiator height for an antenna to function.")
-                    .defineInRange("minimum_girder_height", 2, 0, 100);
+                    .defineInRange("minimum_girder_height", 5, 0, 100);
 
     static final ModConfigSpec SPEC = BUILDER.build();
 

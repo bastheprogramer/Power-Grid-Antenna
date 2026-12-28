@@ -40,31 +40,31 @@ public class AntennaControllerBlockEntity extends ElectricBlockEntity {
     public void buildCircuit(CircuitBuilder circuitBuilder) {
         circuitBuilder.setTerminalCount(4);
 
-        float senseResistance = 400f;
-        // This value makes it such that once voltage = 1000, power is 2500W
+        float smallPowerResistance = 40_000f;  // This value makes it such that once voltage = 10,000, power is 2500W
+        float largePowerResistance = 10_000f;  // This value is for the signal and frequency terminals
+        // When voltage goes up in frequency, The power use goes up and gives more distance due to d-time absorption
         circuitBuilder.connect(
-                senseResistance,
+                smallPowerResistance,
                 circuitBuilder.terminalNode(AntennaControllerBlock.POSITIVE),
                 circuitBuilder.terminalNode(AntennaControllerBlock.GROUND)
         );
 
 
-        circuitBuilder.connect(
-                senseResistance,
-                circuitBuilder.terminalNode(AntennaControllerBlock.FREQUENCY),
-                circuitBuilder.terminalNode(AntennaControllerBlock.GROUND)
-        );
         if (modeBehaviour != null &&
                 modeBehaviour.get() == AntennaMode.TRANSMITTER) {
 
             circuitBuilder.connect(
-                    senseResistance,
+                    largePowerResistance,
                     circuitBuilder.terminalNode(AntennaControllerBlock.SIGNAL),
                     circuitBuilder.terminalNode(AntennaControllerBlock.GROUND)
             );
 
             receiverSource = null;
-
+            circuitBuilder.connect(
+                    largePowerResistance,
+                    circuitBuilder.terminalNode(AntennaControllerBlock.FREQUENCY),
+                    circuitBuilder.terminalNode(AntennaControllerBlock.GROUND)
+            );
         } else {
             receiverSource = circuitBuilder.addInternalNode(
                     VoltageSourceCoupling.class,
@@ -72,16 +72,21 @@ public class AntennaControllerBlockEntity extends ElectricBlockEntity {
                     circuitBuilder.terminalNode(AntennaControllerBlock.GROUND),
                     0.5f
             );
+            circuitBuilder.connect(
+                    smallPowerResistance,
+                    circuitBuilder.terminalNode(AntennaControllerBlock.FREQUENCY),
+                    circuitBuilder.terminalNode(AntennaControllerBlock.GROUND)
+            );
         }
     }
 
     private static double voltageToFrequency(double voltage) {
         // Convert voltage to frequency using a linear mapping
-        // For example, if 0V corresponds to 0Hz and 5V corresponds to 1000Hz:
+        // New mapping preparing for radio time dependence
         double minVoltage = 0.0;
-        double maxVoltage = 500.0;
-        double minFrequency = 0.0;
-        double maxFrequency = 5000.0;
+        double maxVoltage = 10_000.0;
+        double minFrequency = 50.0;
+        double maxFrequency = 10_050.0;
 
 
         // Perform linear interpolation
@@ -89,7 +94,7 @@ public class AntennaControllerBlockEntity extends ElectricBlockEntity {
     }
 
     private static double calculateVoltagePenalty(double voltage) {
-        return 0.000001 * Math.pow(voltage, 2);
+        return Math.pow(voltage / 10_000, 2);
     }
     private double calculateHightGain() {
         // Assuming a simple model where gain increases with height
@@ -221,5 +226,10 @@ public class AntennaControllerBlockEntity extends ElectricBlockEntity {
             }
         });
         behaviours.add(modeBehaviour);
+
+
+        // TODO: Thermal Behavior
+
+
     }
 }

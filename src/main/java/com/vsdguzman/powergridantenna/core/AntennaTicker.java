@@ -28,7 +28,7 @@ public class AntennaTicker {
         for (Antenna transmitter : transmitters) {
             for (Antenna receiver : receivers) {
 
-                double signalStrength = transmitter.transmitTo(receiver);
+                double signalStrength = transmitter.transmitTo(receiver, level.getDayTime());
                 receiver.signal += signalStrength;
             }
         }

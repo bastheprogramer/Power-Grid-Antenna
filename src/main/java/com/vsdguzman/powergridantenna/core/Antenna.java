@@ -23,7 +23,7 @@ public class Antenna {
                     Codec.BOOL.fieldOf("directional").forGetter(a -> a.directional),
                     Codec.FLOAT.fieldOf("direction_angle").forGetter(a -> a.directionAngle),
                     Codec.DOUBLE.fieldOf("frequency_khz").forGetter(a -> a.frequencyKHz),
-                    Codec.DOUBLE.fieldOf("girder_height").forGetter(a -> a.signalBoost)
+                    Codec.DOUBLE.fieldOf("signal_boost").forGetter(a -> a.signalBoost)
             ).apply(instance, Antenna::new)
     );
 
@@ -43,7 +43,7 @@ public class Antenna {
         this.signal = 0.0;
         this.directional = false;
         this.directionAngle = 0.0f;
-        this.frequencyKHz = 0.0f;
+        this.frequencyKHz = 50.0f;
         this.signalBoost = 0.0;
     }
 
@@ -65,13 +65,19 @@ public class Antenna {
         );
     }
 
-    double calculateDistanceLoss(Antenna other) {
+    double calculateDistanceLoss(Antenna other, long worldTime) {
         double distance = this.distanceTo(other);
         if (distance == 0) {
             return 1.0; // No loss if antennas are at the same position
         }
 
-        double effectiveDistance = distance / (this.signalBoost * REFERENCE_DISTANCE.get());
+        double propagationLoss = DistanceLossCalculation.calculatePropagationLoss(this.frequencyKHz, worldTime);
+        double propagationGain = DistanceLossCalculation.calculatePropagationGain(this.frequencyKHz, worldTime);
+
+        double effectiveDistance =
+                (distance + propagationLoss)
+                        / (this.signalBoost * propagationGain * REFERENCE_DISTANCE.get());
+
         return Math.min(1.0d / (effectiveDistance * effectiveDistance), 1.0d); // Cap the loss to a maximum of 1.0
     }
 
@@ -89,13 +95,13 @@ public class Antenna {
         return Math.max(0.0, Math.cos(Math.toRadians(angleDifference)));
     }
 
-    double transmitTo(Antenna other) {
+    double transmitTo(Antenna other, long worldTime) {
         if (!this.isTransmitter || other.isTransmitter) {
             return 0.0;
         }
         return (
                 this.signal *
-                        this.calculateDistanceLoss(other) *
+                        this.calculateDistanceLoss(other, worldTime) *
                         this.calculateDirectionalGain(other) *
                         this.calculateFrequencyBlend(other) *
                         other.calculateDirectionalGain(this)
