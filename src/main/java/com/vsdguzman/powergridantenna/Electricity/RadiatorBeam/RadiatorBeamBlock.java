@@ -2,16 +2,21 @@ package com.vsdguzman.powergridantenna.Electricity.RadiatorBeam;
 
 import com.vsdguzman.powergridantenna.Electricity.AntennaController.AntennaControllerBlock;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 
 public class RadiatorBeamBlock extends Block {
 
     public static final BooleanProperty CONNECTED = BooleanProperty.create("connected");
+    public static final VoxelShape SHAPE = Shapes.or(Block.box(4, 0, 4, 12, 16, 12));
 
     public RadiatorBeamBlock(Properties properties) {
         super(properties);
@@ -52,4 +57,15 @@ public class RadiatorBeamBlock extends Block {
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(CONNECTED);
     }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return SHAPE;
+    }
+
+    @Override
+    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return SHAPE;
+    }
+    
 }
