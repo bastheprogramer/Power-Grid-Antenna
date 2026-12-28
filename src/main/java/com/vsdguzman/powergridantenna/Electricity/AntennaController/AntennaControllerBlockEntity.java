@@ -4,7 +4,6 @@ import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour
 import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollOptionBehaviour;
 import com.vsdguzman.powergridantenna.Config;
 import com.vsdguzman.powergridantenna.Electricity.RadiatorBeam.RadiatorBeamBlock;
-import com.vsdguzman.powergridantenna.PowerGridAntenna;
 import com.vsdguzman.powergridantenna.core.Antenna;
 import com.vsdguzman.powergridantenna.core.AntennaRegistry;
 import com.vsdguzman.powergridantenna.core.ModBlockEntities;
@@ -12,6 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.state.BlockState;
 import org.patryk3211.powergrid.electricity.base.ElectricBlockEntity;
+import org.patryk3211.powergrid.electricity.base.ThermalBehaviour;
 import org.patryk3211.powergrid.electricity.sim.node.OwnedFloatingNode;
 import org.patryk3211.powergrid.electricity.sim.node.VoltageSourceCoupling;
 
@@ -25,26 +25,89 @@ public class AntennaControllerBlockEntity extends ElectricBlockEntity {
     private Antenna antenna;
     private ScrollOptionBehaviour<AntennaMode> modeBehaviour;
     private VoltageSourceCoupling receiverSource;
+    private ThermalBehaviour thermal;
     private int radiatorHeight = 0;
+
+    private static final float SMALL_POWER_RESISTANCE = 40_000f;  // This value makes it such that once voltage = 10,000, power is 2500W
+
+    private static final float LARGE_POWER_RESISTANCE = 10_000f;  // This value is for the signal and frequency terminals
+
+    private static final double MAX_OPERATING_VOLTAGE = 10_000;
+    private static final double MAX_SIGNAL_VOLTAGE = 10;
+    private static final double HEAT_LOSS_FACTOR = 0.05;
+
+
 
     public AntennaControllerBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.ANTENNA_CONTROLLER.get(), pos, state);
-
     }
-
     public void setAntenna(Antenna antenna) {
         this.antenna = antenna;
     }
+    private static double voltageToFrequency(double voltage) {
+        // Convert voltage to frequency using a linear mapping
+        // New mapping preparing for radio time dependence
+        double minVoltage = 0.0;
+        double maxVoltage = MAX_OPERATING_VOLTAGE;
+        double minFrequency = 50.0;
+        double maxFrequency = 10_050.0;
+
+
+        // Perform linear interpolation
+        return minFrequency + (voltage - minVoltage) * (maxFrequency - minFrequency) / (maxVoltage - minVoltage);
+    }
+
+    private static double calculateVoltagePenalty(double voltage) {
+        return Math.pow(voltage / MAX_OPERATING_VOLTAGE, 2);
+    }
+
+    private double calculateHightGain() {
+        // Assuming a simple model where gain increases with height
+        return Math.max(1 + ((radiatorHeight - MINIMUM_RADIATOR_HEIGHT.get()) * HEIGHT_GAIN_PER_RADIATOR.get()), 0);
+    }
+
+    private static double calculateExcessVoltagePower(double voltage, double maximumVoltage, double resistance) {
+        double excessVoltage = Math.max(voltage - maximumVoltage, 0.0);
+        return (excessVoltage * excessVoltage) / resistance;
+    }
+    private double calculateHeatGenerated(double signalVoltage, double freqVoltage, double positiveVoltage) {
+        boolean isReceiver = modeBehaviour.get() == AntennaMode.RECEIVER;
+            double positivePower = calculateExcessVoltagePower(
+                    positiveVoltage,
+                    MAX_OPERATING_VOLTAGE,
+                    SMALL_POWER_RESISTANCE
+            );
+
+            double signalPower = isReceiver
+                    ? calculateExcessVoltagePower(
+                    signalVoltage,
+                    MAX_SIGNAL_VOLTAGE,
+                    LARGE_POWER_RESISTANCE
+            )
+                    : 0.0;
+
+            double frequencyPower = calculateExcessVoltagePower(
+                    freqVoltage,
+                    MAX_OPERATING_VOLTAGE,
+                    isReceiver
+                            ? SMALL_POWER_RESISTANCE
+                            : LARGE_POWER_RESISTANCE
+            );
+
+            double efficiencyLoss = (Math.pow(positiveVoltage, 2) / SMALL_POWER_RESISTANCE +
+                    (isReceiver ? 0 : Math.pow(signalVoltage, 2) / LARGE_POWER_RESISTANCE) +
+                    Math.pow(freqVoltage, 2) / (isReceiver ? SMALL_POWER_RESISTANCE : LARGE_POWER_RESISTANCE)
+                    ) * HEAT_LOSS_FACTOR;
+            return positivePower + signalPower + frequencyPower + efficiencyLoss;
+        }
 
     @Override
     public void buildCircuit(CircuitBuilder circuitBuilder) {
         circuitBuilder.setTerminalCount(4);
 
-        float smallPowerResistance = 40_000f;  // This value makes it such that once voltage = 10,000, power is 2500W
-        float largePowerResistance = 10_000f;  // This value is for the signal and frequency terminals
         // When voltage goes up in frequency, The power use goes up and gives more distance due to d-time absorption
         circuitBuilder.connect(
-                smallPowerResistance,
+                SMALL_POWER_RESISTANCE,
                 circuitBuilder.terminalNode(AntennaControllerBlock.POSITIVE),
                 circuitBuilder.terminalNode(AntennaControllerBlock.GROUND)
         );
@@ -54,14 +117,14 @@ public class AntennaControllerBlockEntity extends ElectricBlockEntity {
                 modeBehaviour.get() == AntennaMode.TRANSMITTER) {
 
             circuitBuilder.connect(
-                    largePowerResistance,
+                    LARGE_POWER_RESISTANCE,
                     circuitBuilder.terminalNode(AntennaControllerBlock.SIGNAL),
                     circuitBuilder.terminalNode(AntennaControllerBlock.GROUND)
             );
 
             receiverSource = null;
             circuitBuilder.connect(
-                    largePowerResistance,
+                    LARGE_POWER_RESISTANCE,
                     circuitBuilder.terminalNode(AntennaControllerBlock.FREQUENCY),
                     circuitBuilder.terminalNode(AntennaControllerBlock.GROUND)
             );
@@ -73,32 +136,11 @@ public class AntennaControllerBlockEntity extends ElectricBlockEntity {
                     0.5f
             );
             circuitBuilder.connect(
-                    smallPowerResistance,
+                    SMALL_POWER_RESISTANCE,
                     circuitBuilder.terminalNode(AntennaControllerBlock.FREQUENCY),
                     circuitBuilder.terminalNode(AntennaControllerBlock.GROUND)
             );
         }
-    }
-
-    private static double voltageToFrequency(double voltage) {
-        // Convert voltage to frequency using a linear mapping
-        // New mapping preparing for radio time dependence
-        double minVoltage = 0.0;
-        double maxVoltage = 10_000.0;
-        double minFrequency = 50.0;
-        double maxFrequency = 10_050.0;
-
-
-        // Perform linear interpolation
-        return minFrequency + (voltage - minVoltage) * (maxFrequency - minFrequency) / (maxVoltage - minVoltage);
-    }
-
-    private static double calculateVoltagePenalty(double voltage) {
-        return Math.pow(voltage / 10_000, 2);
-    }
-    private double calculateHightGain() {
-        // Assuming a simple model where gain increases with height
-        return Math.max(1 + ((radiatorHeight - MINIMUM_RADIATOR_HEIGHT.get()) * HEIGHT_GAIN_PER_RADIATOR.get()), 0);
     }
 
     @Override
@@ -128,7 +170,7 @@ public class AntennaControllerBlockEntity extends ElectricBlockEntity {
         double frequency = voltageToFrequency(freqVoltage);
 
         // Update antenna properties
-        this.antenna.signal = Math.max(signalVoltage, 0.0);
+        this.antenna.signal = Math.clamp(signalVoltage, 0, MAX_SIGNAL_VOLTAGE);
         this.antenna.frequencyKHz = frequency;
         this.antenna.signalBoost = calculateVoltagePenalty(positiveVoltage) * calculateHightGain();
     }
@@ -176,7 +218,10 @@ public class AntennaControllerBlockEntity extends ElectricBlockEntity {
         } else {
             handleReceiver(freqVoltage, positiveVoltage);
         }
+
+        if (thermal != null)  thermal.applyTickPower(calculateHeatGenerated(signalVoltage, freqVoltage, positiveVoltage));
     }
+
 
     private void updateHeight() {
         if (this.level == null) return;
@@ -227,9 +272,10 @@ public class AntennaControllerBlockEntity extends ElectricBlockEntity {
         });
         behaviours.add(modeBehaviour);
 
-
-        // TODO: Thermal Behavior
-
-
+        thermal = ThermalBehaviour.simple(this, 100f, 7.5f, 150f);
+        if (thermal != null) {
+            behaviours.add(thermal);
+        }
     }
+
 }
