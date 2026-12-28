@@ -13,7 +13,7 @@ public class Antenna {
     public boolean directional;
     public float directionAngle;
     public double frequencyKHz;
-    public int girderHeight;
+    public double signalBoost;
 
     public static final Codec<Antenna> CODEC = RecordCodecBuilder.create(instance ->
             instance.group(
@@ -23,11 +23,11 @@ public class Antenna {
                     Codec.BOOL.fieldOf("directional").forGetter(a -> a.directional),
                     Codec.FLOAT.fieldOf("direction_angle").forGetter(a -> a.directionAngle),
                     Codec.DOUBLE.fieldOf("frequency_khz").forGetter(a -> a.frequencyKHz),
-                    Codec.INT.fieldOf("girder_height").forGetter(a -> a.girderHeight)
+                    Codec.DOUBLE.fieldOf("girder_height").forGetter(a -> a.signalBoost)
             ).apply(instance, Antenna::new)
     );
 
-    public Antenna(BlockPos position, boolean isTransmitter, double signal, boolean directional, float directionAngle, Double frequencyKHz, int girderHeight) {
+    public Antenna(BlockPos position, boolean isTransmitter, double signal, boolean directional, float directionAngle, double frequencyKHz, double signalBoost) {
 
         this.position = position;
         this.isTransmitter = isTransmitter;
@@ -35,7 +35,7 @@ public class Antenna {
         this.directional = directional;
         this.directionAngle = directionAngle;
         this.frequencyKHz = frequencyKHz;
-        this.girderHeight = girderHeight;
+        this.signalBoost = signalBoost;
     }
     public Antenna(BlockPos position) {
         this.position = position;
@@ -44,7 +44,7 @@ public class Antenna {
         this.directional = false;
         this.directionAngle = 0.0f;
         this.frequencyKHz = 0.0f;
-        this.girderHeight = 10;
+        this.signalBoost = 0.0;
     }
 
 
@@ -54,7 +54,7 @@ public class Antenna {
 
     double calculateHightGain() {
         // Assuming a simple model where gain increases with height
-        return 1.0f + ((girderHeight - MINIMUM_GIRDER_HEIGHT.get()) * HEIGHT_GAIN_PER_GIRDER.get()); // Example: 10% gain per block of height
+        return 1.0f + ((signalBoost - MINIMUM_RADIATOR_HEIGHT.get()) * HEIGHT_GAIN_PER_RADIATOR.get()); // Example: 10% gain per block of height
     }
 
     double calculateFrequencyBlend(Antenna other) {
@@ -71,7 +71,7 @@ public class Antenna {
             return 1.0; // No loss if antennas are at the same position
         }
 
-        double effectiveDistance = distance / (this.calculateHightGain() * REFERENCE_DISTANCE.get());
+        double effectiveDistance = distance / (this.signalBoost * REFERENCE_DISTANCE.get());
         return Math.min(1.0d / (effectiveDistance * effectiveDistance), 1.0d); // Cap the loss to a maximum of 1.0
     }
 

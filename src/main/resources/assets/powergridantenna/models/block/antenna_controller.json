@@ -2,14 +2,14 @@
 	"credit": "Made with Blockbench",
 	"texture_size": [32, 32],
 	"textures": {
-		"0": "block/pins",
-		"1": "block/blank",
-		"particle": "block/pins"
+		"0": "powergridantenna:block/pins",
+		"1": "powergridantenna:block/blank",
+		"particle": "powergridantenna:block/pins"
 	},
 	"elements": [
 		{
-			"from": [0, 8, 5],
-			"to": [2, 10, 7],
+			"from": [9, 8, 0],
+			"to": [11, 10, 2],
 			"faces": {
 				"north": {"uv": [0, 0, 2, 2], "texture": "#0"},
 				"east": {"uv": [0, 0, 2, 2], "texture": "#0"},
@@ -20,32 +20,32 @@
 			}
 		},
 		{
-			"from": [0, 8, 12],
-			"to": [2, 10, 14],
+			"from": [2, 8, 0],
+			"to": [4, 10, 2],
 			"faces": {
-				"north": {"uv": [0, 0, 2, 2], "texture": "#0"},
-				"east": {"uv": [0, 0, 2, 2], "texture": "#0"},
-				"south": {"uv": [0, 0, 2, 2], "texture": "#0"},
-				"west": {"uv": [0, 0, 2, 2], "texture": "#0"},
-				"up": {"uv": [0, 0, 2, 2], "texture": "#0"},
-				"down": {"uv": [0, 0, 2, 2], "texture": "#0"}
+				"north": {"uv": [0, 0, 1, 1], "texture": "#0"},
+				"east": {"uv": [0, 0, 1, 1], "texture": "#0"},
+				"south": {"uv": [0, 0, 1, 1], "texture": "#0"},
+				"west": {"uv": [0, 0, 1, 1], "texture": "#0"},
+				"up": {"uv": [0, 0, 1, 1], "texture": "#0"},
+				"down": {"uv": [0, 0, 1, 1], "texture": "#0"}
 			}
 		},
 		{
-			"from": [0, 8, 9],
-			"to": [2, 10, 11],
+			"from": [5, 8, 0],
+			"to": [7, 10, 2],
 			"faces": {
-				"north": {"uv": [0, 0, 2, 2], "texture": "#0"},
-				"east": {"uv": [0, 0, 2, 2], "texture": "#0"},
-				"south": {"uv": [0, 0, 2, 2], "texture": "#0"},
-				"west": {"uv": [0, 0, 2, 2], "texture": "#0"},
-				"up": {"uv": [0, 0, 2, 2], "texture": "#0"},
-				"down": {"uv": [0, 0, 2, 2], "texture": "#0"}
+				"north": {"uv": [0, 0, 1, 1], "texture": "#0"},
+				"east": {"uv": [0, 0, 1, 1], "texture": "#0"},
+				"south": {"uv": [0, 0, 1, 1], "texture": "#0"},
+				"west": {"uv": [0, 0, 1, 1], "texture": "#0"},
+				"up": {"uv": [0, 0, 1, 1], "texture": "#0"},
+				"down": {"uv": [0, 0, 1, 1], "texture": "#0"}
 			}
 		},
 		{
-			"from": [0, 8, 2],
-			"to": [2, 10, 4],
+			"from": [12, 8, 0],
+			"to": [14, 10, 2],
 			"faces": {
 				"north": {"uv": [0, 0, 2, 2], "texture": "#0"},
 				"east": {"uv": [0, 2, 2, 4], "texture": "#0"},
@@ -99,7 +99,7 @@
 			"color": 0,
 			"children": [
 				{
-					"name": "Pins",
+					"name": "VoxelShapes",
 					"origin": [0, 0, 0],
 					"color": 0,
 					"children": [0, 1, 2, 3]

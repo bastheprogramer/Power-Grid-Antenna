@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "powergridantenna:block/antenna_controller",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "powergridantenna:block/antenna_controller"
+    },
+    "facing=south": {
+      "model": "powergridantenna:block/antenna_controller",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "powergridantenna:block/antenna_controller",
+      "y": 270
+    }
+  }
+}

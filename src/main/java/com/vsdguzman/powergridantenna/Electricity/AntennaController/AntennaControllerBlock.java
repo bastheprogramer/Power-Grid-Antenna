@@ -40,10 +40,10 @@ public class AntennaControllerBlock extends HorizontalElectricBlock implements I
                     );
 
     private static final TerminalBoundingBox[] TERMINALS = new TerminalBoundingBox[]{
-            new TerminalBoundingBox(IDecoratedTerminal.POSITIVE, 0, 8, 2, 2, 10, 4), // positive
-            new TerminalBoundingBox(AntennaTerminalTypes.SIGNAL, 0, 8, 5, 2, 10, 7), // signal
-            new TerminalBoundingBox(AntennaTerminalTypes.FREQUENCY, 0, 8, 9, 2, 10, 11), // frequency
-            new TerminalBoundingBox(IDecoratedTerminal.NEGATIVE, 0, 8, 12, 2, 10, 14) // ground
+            new TerminalBoundingBox(IDecoratedTerminal.POSITIVE, 12, 8, 0, 14, 10, 2), // positive
+            new TerminalBoundingBox(AntennaTerminalTypes.SIGNAL, 9, 8, 0, 11, 10, 2), // signal
+            new TerminalBoundingBox(AntennaTerminalTypes.FREQUENCY, 5, 8, 0, 7, 10, 2), // frequency
+            new TerminalBoundingBox(IDecoratedTerminal.NEGATIVE, 2, 8, 0, 4, 10, 2) // ground
     };
 
     public AntennaControllerBlock(Properties properties) {

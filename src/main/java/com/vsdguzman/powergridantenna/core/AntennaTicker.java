@@ -1,5 +1,6 @@
 package com.vsdguzman.powergridantenna.core;
 
+import com.vsdguzman.powergridantenna.PowerGridAntenna;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
@@ -14,6 +15,8 @@ public class AntennaTicker {
         if (!(event.getLevel() instanceof net.minecraft.server.level.ServerLevel level)) {
             return;
         }
+
+
         AntennaRegistry registry =
                 level.getData(ModAttachments.ANTENNA_REGISTRY);
 

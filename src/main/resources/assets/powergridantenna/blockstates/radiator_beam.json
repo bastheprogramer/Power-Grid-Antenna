@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "connected=false": {
+      "model": "powergridantenna:block/radiator_beam"
+    },
+    "connected=true": {
+      "model": "powergridantenna:block/radiator_beam_connected"
+    }
+  }
+}

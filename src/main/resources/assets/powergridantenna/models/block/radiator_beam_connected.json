@@ -1,0 +1,7 @@
+{
+  "parent": "powergridantenna:block/radiator_beam_base",
+  "textures": {
+    "0": "powergridantenna:block/radiator_beam_block_connected",
+    "particle": "powergridantenna:block/radiator_beam_block_connected"
+  }
+}

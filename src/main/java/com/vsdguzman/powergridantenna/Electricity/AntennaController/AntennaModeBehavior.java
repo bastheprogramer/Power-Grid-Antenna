@@ -1,6 +1,8 @@
 package com.vsdguzman.powergridantenna.Electricity.AntennaController;
 
+import com.simibubi.create.foundation.blockEntity.behaviour.CenteredSideValueBoxTransform;
 import com.simibubi.create.foundation.blockEntity.behaviour.ValueBoxTransform;
+import net.createmod.catnip.math.VecHelper;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -9,7 +11,7 @@ public class AntennaModeBehavior extends ValueBoxTransform.Sided {
 
     @Override
     protected Vec3 getSouthLocation() {
-        return new Vec3(16, 2, 8);
+        return VecHelper.voxelSpace(8.0f, 3.0f, 16f);
     }
 
     @Override
@@ -17,3 +19,4 @@ public class AntennaModeBehavior extends ValueBoxTransform.Sided {
         return direction.getAxis().isHorizontal();
     }
 }
+

@@ -22,16 +22,27 @@ public class ModItems {
                     ModBlocks.ANTENNA_CONTROLLER
             );
 
+    public static final DeferredItem<BlockItem> RADIATOR_BEAM_ITEM =
+            ITEMS.registerSimpleBlockItem(
+                    "radiator_beam",
+                    ModBlocks.RADIATOR_BEAM
+            );
+
+    public static final String CREATIVE_MODE_TAB_REGISTRY_NAME = "power_grid_antenna";
+
+    private static void registerItemToCreativeTab(CreativeModeTab.ItemDisplayParameters parameters, CreativeModeTab.Output output) {
+        output.accept(ANTENNA_CONTROLLER_ITEM.get());
+        output.accept(RADIATOR_BEAM_ITEM.get());
+    }
     public static void register(IEventBus eventBus) {
-        CREATIVE_MODE_TABS.register("power_grid_antenna", () ->
+        CREATIVE_MODE_TABS.register(CREATIVE_MODE_TAB_REGISTRY_NAME, () ->
                 CreativeModeTab.builder()
                         .title(Component.translatable("itemGroup.powergridantenna"))
                         .icon(() -> ANTENNA_CONTROLLER_ITEM.get().getDefaultInstance())
-                        .displayItems((parameters, output) -> {
-                            output.accept(ANTENNA_CONTROLLER_ITEM.get());
-                        })
+                        .displayItems(ModItems::registerItemToCreativeTab)
                         .build()
         );
+
 
         ITEMS.register(eventBus);
         CREATIVE_MODE_TABS.register(eventBus);

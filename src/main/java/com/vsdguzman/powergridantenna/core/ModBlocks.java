@@ -1,6 +1,7 @@
 package com.vsdguzman.powergridantenna.core;
 
 import com.vsdguzman.powergridantenna.Electricity.AntennaController.AntennaControllerBlock;
+import com.vsdguzman.powergridantenna.Electricity.RadiatorBeam.RadiatorBeamBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
@@ -25,6 +26,14 @@ public class ModBlocks {
                             .explosionResistance(10.0f))
             );
 
+    public static final DeferredBlock<RadiatorBeamBlock> RADIATOR_BEAM =
+            BLOCKS.register(
+                    "radiator_beam",
+                    () -> new RadiatorBeamBlock(BlockBehaviour.Properties.of()
+                            .pushReaction(PushReaction.PUSH_ONLY)
+                            .destroyTime(1.0f)
+                            .explosionResistance(10.0f))
+            );
     public static void register(IEventBus eventBus) {
         BLOCKS.register(eventBus);
     }
