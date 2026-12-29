@@ -1,0 +1,16 @@
+{
+  "block.powergridantenna.antenna_controller": "Antenna Controller",
+  "block.powergridantenna.radiator_beam": "Radiator Beam",
+  "powergridantenna.antenna_controller.mode": "Antenna Mode",
+  "powergridantenna.antenna_controller.tooltip.blocks": " %s blocks",
+  "powergridantenna.antenna_controller.tooltip.frequency": "Frequency:",
+  "powergridantenna.antenna_controller.tooltip.header": "Antenna Status:",
+  "powergridantenna.antenna_controller.tooltip.radiator_height": "Radiator Height:",
+  "powergridantenna.antenna_controller.tooltip.signal_boost": "Signal Boost:",
+  "powergridantenna.configuration.section.powergridantennacommon.toml": "Power Grid Antenna Configs",
+  "powergridantenna.configuration.section.powergridantennacommon.toml.title": "Power Grid Antenna Configs",
+  "powergridantenna.itemGroup.powergridantenna": "Power Grid Antenna",
+  "powergridantenna.powergridantenna.configuration.title": "Power Grid Antenna Configs",
+  "powergridantenna.transceiver_mode.receiver": "Receiver",
+  "powergridantenna.transceiver_mode.transmitter": "Transmitter"
+}

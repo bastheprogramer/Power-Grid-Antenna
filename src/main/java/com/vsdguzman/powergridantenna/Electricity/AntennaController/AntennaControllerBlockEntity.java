@@ -1,5 +1,6 @@
 package com.vsdguzman.powergridantenna.Electricity.AntennaController;
 
+import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollOptionBehaviour;
 import com.vsdguzman.powergridantenna.Config;
@@ -7,7 +8,10 @@ import com.vsdguzman.powergridantenna.Electricity.RadiatorBeam.RadiatorBeamBlock
 import com.vsdguzman.powergridantenna.core.Antenna;
 import com.vsdguzman.powergridantenna.core.AntennaRegistry;
 import com.vsdguzman.powergridantenna.core.ModBlockEntities;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.state.BlockState;
 import org.patryk3211.powergrid.electricity.base.ElectricBlockEntity;
@@ -20,7 +24,7 @@ import java.util.List;
 import static com.vsdguzman.powergridantenna.Config.HEIGHT_GAIN_PER_RADIATOR;
 import static com.vsdguzman.powergridantenna.Config.MINIMUM_RADIATOR_HEIGHT;
 
-public class AntennaControllerBlockEntity extends ElectricBlockEntity {
+public class AntennaControllerBlockEntity extends ElectricBlockEntity implements IHaveGoggleInformation {
 
     private Antenna antenna;
     private ScrollOptionBehaviour<AntennaMode> modeBehaviour;
@@ -220,6 +224,8 @@ public class AntennaControllerBlockEntity extends ElectricBlockEntity {
         }
 
         if (thermal != null)  thermal.applyTickPower(calculateHeatGenerated(signalVoltage, freqVoltage, positiveVoltage));
+
+        syncDisplayValues(this.antenna.frequencyKHz, this.antenna.signalBoost);
     }
 
 
@@ -238,7 +244,12 @@ public class AntennaControllerBlockEntity extends ElectricBlockEntity {
             pos = pos.above();
             state = this.level.getBlockState(pos);
         }
-        radiatorHeight = height;
+
+
+        if (height != radiatorHeight) {
+            radiatorHeight = height;
+            sendData();
+        }
     }
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
@@ -278,4 +289,66 @@ public class AntennaControllerBlockEntity extends ElectricBlockEntity {
         }
     }
 
+
+    // The following is for goggle readouts
+    private double syncedFrequencyKHz = 0.0;
+    private double syncedSignalBoost = 0.0;
+
+    private void syncDisplayValues(double frequencyKHz, double signalBoost) {
+        boolean changed = Math.abs(this.syncedFrequencyKHz - frequencyKHz) > 0.01
+                || Math.abs(this.syncedSignalBoost - signalBoost) > 0.01;
+        this.syncedFrequencyKHz = frequencyKHz;
+        this.syncedSignalBoost = signalBoost;
+        if (changed) {
+            sendData();
+        }
+    }
+
+    @Override
+    protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+        super.write(tag, registries, clientPacket);
+        tag.putInt("RadiatorHeight", radiatorHeight);
+        tag.putDouble("FrequencyKHz", syncedFrequencyKHz);
+        tag.putDouble("SignalBoost", syncedSignalBoost);
+
+    }
+
+    @Override
+    protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+        super.read(tag, registries, clientPacket);
+        radiatorHeight = tag.getInt("RadiatorHeight");
+        syncedFrequencyKHz = tag.getDouble("FrequencyKHz");
+        syncedSignalBoost = tag.getDouble("SignalBoost");
+    }
+    @Override
+    public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
+        tooltip.add(Component.literal("    ")
+                .append(Component.translatable("powergridantenna.antenna_controller.tooltip.header"))
+                .withStyle(ChatFormatting.WHITE));
+
+        tooltip.add(Component.literal("    ")
+                .append(Component.translatable("powergridantenna.antenna_controller.tooltip.frequency")
+                        .withStyle(ChatFormatting.GRAY))
+                .append(Component.literal(String.format(" %.1f kHz", syncedFrequencyKHz))
+                        .withStyle(ChatFormatting.AQUA)));
+
+        tooltip.add(Component.literal("    ")
+                .append(Component.translatable("powergridantenna.antenna_controller.tooltip.radiator_height")
+                        .withStyle(ChatFormatting.GRAY))
+                .append(Component.translatable(
+                                "powergridantenna.antenna_controller.tooltip.blocks",
+                                radiatorHeight)
+                        .withStyle(radiatorHeight >= MINIMUM_RADIATOR_HEIGHT.get()
+                                ? ChatFormatting.GREEN
+                                : ChatFormatting.RED)));
+
+        if (modeBehaviour != null && modeBehaviour.get() == AntennaMode.TRANSMITTER) {
+            tooltip.add(Component.literal("    ")
+                    .append(Component.translatable("powergridantenna.antenna_controller.tooltip.signal_boost")
+                            .withStyle(ChatFormatting.GRAY))
+                    .append(Component.literal(String.format(" %.2fx", syncedSignalBoost))
+                            .withStyle(ChatFormatting.GOLD)));
+        }
+        return true;
+    }
 }

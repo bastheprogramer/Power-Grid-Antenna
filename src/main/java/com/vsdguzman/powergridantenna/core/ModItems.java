@@ -37,7 +37,7 @@ public class ModItems {
     public static void register(IEventBus eventBus) {
         CREATIVE_MODE_TABS.register(CREATIVE_MODE_TAB_REGISTRY_NAME, () ->
                 CreativeModeTab.builder()
-                        .title(Component.translatable("itemGroup.powergridantenna"))
+                        .title(Component.translatable(MODID + ".itemGroup.powergridantenna"))
                         .icon(() -> ANTENNA_CONTROLLER_ITEM.get().getDefaultInstance())
                         .displayItems(ModItems::registerItemToCreativeTab)
                         .build()
