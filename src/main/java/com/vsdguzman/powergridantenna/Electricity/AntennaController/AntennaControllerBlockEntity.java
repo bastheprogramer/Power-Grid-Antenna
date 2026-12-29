@@ -229,7 +229,7 @@ public class AntennaControllerBlockEntity extends ElectricBlockEntity implements
     }
 
 
-    private void updateHeight() {
+    public void updateHeight() {
         if (this.level == null) return;
         if (this.level.isClientSide) return;
 
