@@ -19,5 +19,7 @@ public class PowerGridAntennaDataGen {
         generator.addProvider(event.includeClient(), new PowerGridAntennaLanguageENUSProvider(output));
         generator.addProvider(event.includeClient(), new PowerGridAntennaBlockStateProvider(output, existingFileHelper));
         generator.addProvider(event.includeClient(), new PowerGridAntennaItemModelProvider(output, existingFileHelper));
+        generator.addProvider(event.includeServer(), new PowerGridAntennaRecipeProvider(output, event.getLookupProvider()));
+        generator.addProvider(event.includeServer(), new PowerGridAntennaSequencedAssembly(output, event.getLookupProvider()));
     }
 }

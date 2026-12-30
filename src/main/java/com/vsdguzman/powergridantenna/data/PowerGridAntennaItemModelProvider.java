@@ -1,6 +1,7 @@
 package com.vsdguzman.powergridantenna.data;
 
 import com.vsdguzman.powergridantenna.PowerGridAntenna;
+import com.vsdguzman.powergridantenna.core.ModItems;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -12,6 +13,9 @@ public class PowerGridAntennaItemModelProvider extends ItemModelProvider {
 
     @Override
     protected void registerModels() {
-
+        withExistingParent(
+                ModItems.INCOMPLETE_ANTENNA_CONTROLLER.getId().getPath(),
+                modLoc("block/antenna_controller")
+        );
     }
 }

@@ -34,6 +34,7 @@ public class PowerGridAntennaLanguageENUSProvider extends LanguageProvider {
         add(MODID + ".configuration.section." + MODID + "common.toml.title", "Power Grid Antenna Configs");
 
         add(ModBlocks.RADIATOR_BEAM.get(), "Radiator Beam");
+        add(ModItems.INCOMPLETE_ANTENNA_CONTROLLER.get(), "Incomplete Antenna Controller");
 
     }
 }

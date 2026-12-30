@@ -92,6 +92,12 @@
 			}
 		}
 	],
+	"display": {
+		"gui": {
+			"rotation": [44, 135, 0],
+			"scale": [0.65, 0.65, 0.65]
+		}
+	},
 	"groups": [
 		{
 			"name": "VoxelShapes",

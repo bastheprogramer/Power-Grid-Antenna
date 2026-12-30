@@ -1,6 +1,7 @@
 {
   "block.powergridantenna.antenna_controller": "Antenna Controller",
   "block.powergridantenna.radiator_beam": "Radiator Beam",
+  "item.powergridantenna.incomplete_antenna_controller": "Incomplete Antenna Controller",
   "powergridantenna.antenna_controller.mode": "Antenna Mode",
   "powergridantenna.antenna_controller.tooltip.blocks": " %s blocks",
   "powergridantenna.antenna_controller.tooltip.frequency": "Frequency:",

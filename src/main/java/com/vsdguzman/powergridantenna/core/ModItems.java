@@ -6,6 +6,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 
+import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -21,7 +22,8 @@ public class ModItems {
                     "antenna_controller",
                     ModBlocks.ANTENNA_CONTROLLER
             );
-
+    public static final DeferredItem<Item> INCOMPLETE_ANTENNA_CONTROLLER =
+            ITEMS.registerSimpleItem("incomplete_antenna_controller");
     public static final DeferredItem<BlockItem> RADIATOR_BEAM_ITEM =
             ITEMS.registerSimpleBlockItem(
                     "radiator_beam",
@@ -35,6 +37,7 @@ public class ModItems {
         output.accept(RADIATOR_BEAM_ITEM.get());
     }
     public static void register(IEventBus eventBus) {
+
         CREATIVE_MODE_TABS.register(CREATIVE_MODE_TAB_REGISTRY_NAME, () ->
                 CreativeModeTab.builder()
                         .title(Component.translatable(MODID + ".itemGroup.powergridantenna"))
