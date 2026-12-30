@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "G": {
+      "item": "create:metal_girder"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "pattern": [
+    "SGS",
+    "SGS",
+    "SGS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "powergridantenna:radiator_beam"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "powergrid:conductive_casing"
+  },
+  "results": [
+    {
+      "id": "powergridantenna:antenna_controller"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "powergridantenna:incomplete_antenna_controller"
+        },
+        {
+          "item": "create:transmitter"
+        }
+      ],
+      "results": [
+        {
+          "id": "powergridantenna:incomplete_antenna_controller"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "powergridantenna:incomplete_antenna_controller"
+        },
+        {
+          "item": "create:electron_tube"
+        }
+      ],
+      "results": [
+        {
+          "id": "powergridantenna:incomplete_antenna_controller"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "powergridantenna:incomplete_antenna_controller"
+        },
+        {
+          "item": "powergrid:electrical_gizmo"
+        }
+      ],
+      "results": [
+        {
+          "id": "powergridantenna:incomplete_antenna_controller"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "powergridantenna:incomplete_antenna_controller"
+        },
+        {
+          "item": "powergridantenna:radiator_beam"
+        }
+      ],
+      "results": [
+        {
+          "id": "powergridantenna:incomplete_antenna_controller"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "powergridantenna:incomplete_antenna_controller"
+  }
+}

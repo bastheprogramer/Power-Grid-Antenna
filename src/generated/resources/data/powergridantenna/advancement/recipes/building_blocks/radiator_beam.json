@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_iron_sheet": {
+      "conditions": {
+        "items": [
+          {
+            "items": "create:iron_sheet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_metal_grinder": {
+      "conditions": {
+        "items": [
+          {
+            "items": "create:metal_girder"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "powergridantenna:radiator_beam"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_iron_sheet",
+      "has_metal_grinder"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "powergridantenna:radiator_beam"
+    ]
+  }
+}
