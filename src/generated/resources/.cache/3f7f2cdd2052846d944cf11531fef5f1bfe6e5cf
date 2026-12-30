@@ -1,7 +1,0 @@
-// 1.21.1	2026-12-27T20:20:09.47883	Block States: powergridantenna
-7f4e05a49ea820080bf12102225a071c11988f19 assets/powergridantenna/blockstates/antenna_controller.json
-927dfc61cc64408042915b917063b669925fac43 assets/powergridantenna/blockstates/radiator_beam.json
-e68004d9040ef523a5fa237e88965d87af0ef954 assets/powergridantenna/models/block/radiator_beam.json
-e3cf08a040e3e77b8684a8b7f3671c638b16084d assets/powergridantenna/models/block/radiator_beam_connected.json
-2d3542b30d89bf9014225402b0b12a9072453525 assets/powergridantenna/models/item/antenna_controller.json
-9be958e0f6783656de78ab4ba4fd236e1decb9a6 assets/powergridantenna/models/item/radiator_beam.json
