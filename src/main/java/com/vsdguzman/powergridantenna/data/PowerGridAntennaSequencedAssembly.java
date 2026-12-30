@@ -3,7 +3,7 @@ package com.vsdguzman.powergridantenna.data;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.api.data.recipe.SequencedAssemblyRecipeGen;
 import com.vsdguzman.powergridantenna.PowerGridAntenna;
-import com.vsdguzman.powergridantenna.core.ModItems;
+import com.vsdguzman.powergridantenna.Collections.ModItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import com.simibubi.create.content.kinetics.deployer.DeployerApplicationRecipe;

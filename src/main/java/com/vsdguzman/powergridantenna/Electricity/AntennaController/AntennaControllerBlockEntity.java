@@ -7,7 +7,7 @@ import com.vsdguzman.powergridantenna.Config;
 import com.vsdguzman.powergridantenna.Electricity.RadiatorBeam.RadiatorBeamBlock;
 import com.vsdguzman.powergridantenna.core.Antenna;
 import com.vsdguzman.powergridantenna.core.AntennaRegistry;
-import com.vsdguzman.powergridantenna.core.ModBlockEntities;
+import com.vsdguzman.powergridantenna.Collections.ModBlockEntities;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;

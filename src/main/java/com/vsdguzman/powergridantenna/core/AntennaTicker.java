@@ -1,6 +1,6 @@
 package com.vsdguzman.powergridantenna.core;
 
-import com.vsdguzman.powergridantenna.PowerGridAntenna;
+import com.vsdguzman.powergridantenna.Collections.ModAttachments;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;

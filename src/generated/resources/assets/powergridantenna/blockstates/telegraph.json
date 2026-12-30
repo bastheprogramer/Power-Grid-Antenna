@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "powergridantenna:block/telegraph",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "powergridantenna:block/telegraph"
+    },
+    "facing=south": {
+      "model": "powergridantenna:block/telegraph",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "powergridantenna:block/telegraph",
+      "y": 270
+    }
+  }
+}

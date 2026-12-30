@@ -1,9 +1,8 @@
 package com.vsdguzman.powergridantenna.data;
 
 import com.vsdguzman.powergridantenna.Electricity.AntennaController.AntennaMode;
-import com.vsdguzman.powergridantenna.Electricity.RadiatorBeam.RadiatorBeamBlock;
-import com.vsdguzman.powergridantenna.core.ModBlocks;
-import com.vsdguzman.powergridantenna.core.ModItems;
+import com.vsdguzman.powergridantenna.Collections.ModBlocks;
+import com.vsdguzman.powergridantenna.Collections.ModItems;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 
@@ -35,6 +34,6 @@ public class PowerGridAntennaLanguageENUSProvider extends LanguageProvider {
 
         add(ModBlocks.RADIATOR_BEAM.get(), "Radiator Beam");
         add(ModItems.INCOMPLETE_ANTENNA_CONTROLLER.get(), "Incomplete Antenna Controller");
-
+        add(ModBlocks.TELEGRAPH.get(), "Telegraph");
     }
 }

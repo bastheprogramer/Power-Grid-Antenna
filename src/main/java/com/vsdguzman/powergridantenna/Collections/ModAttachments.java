@@ -1,6 +1,7 @@
-package com.vsdguzman.powergridantenna.core;
+package com.vsdguzman.powergridantenna.Collections;
 
 import com.vsdguzman.powergridantenna.PowerGridAntenna;
+import com.vsdguzman.powergridantenna.core.AntennaRegistry;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;

@@ -1,4 +1,4 @@
-package com.vsdguzman.powergridantenna.core;
+package com.vsdguzman.powergridantenna.Collections;
 
 
 import net.minecraft.core.registries.Registries;
@@ -30,11 +30,17 @@ public class ModItems {
                     ModBlocks.RADIATOR_BEAM
             );
 
+    public static final DeferredItem<BlockItem> TELEGRAPH_ITEM =
+            ITEMS.registerSimpleBlockItem(
+                    "telegraph",
+                    ModBlocks.TELEGRAPH
+            );
     public static final String CREATIVE_MODE_TAB_REGISTRY_NAME = "power_grid_antenna";
 
     private static void registerItemToCreativeTab(CreativeModeTab.ItemDisplayParameters parameters, CreativeModeTab.Output output) {
         output.accept(ANTENNA_CONTROLLER_ITEM.get());
         output.accept(RADIATOR_BEAM_ITEM.get());
+        output.accept(TELEGRAPH_ITEM.get());
     }
     public static void register(IEventBus eventBus) {
 

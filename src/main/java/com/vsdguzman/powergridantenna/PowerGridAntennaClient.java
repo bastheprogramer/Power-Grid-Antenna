@@ -1,5 +1,6 @@
 package com.vsdguzman.powergridantenna;
 
+import com.vsdguzman.powergridantenna.Electricity.Telegraph.TelegraphClientHandler;
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -7,6 +8,8 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.MovementInputUpdateEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
@@ -28,4 +31,15 @@ public class PowerGridAntennaClient {
         PowerGridAntenna.LOGGER.info("HELLO FROM CLIENT SETUP");
         PowerGridAntenna.LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
     }
+
+    @SubscribeEvent
+    public static void onClientTick(ClientTickEvent.Post event) {
+        TelegraphClientHandler.tick();
+    }
+
+    @SubscribeEvent
+    public static void onMovementInput(MovementInputUpdateEvent event) {
+        TelegraphClientHandler.onMovementInput(event.getInput());
+    }
 }
+

@@ -2,13 +2,11 @@ package com.vsdguzman.powergridantenna.data;
 
 import com.vsdguzman.powergridantenna.Electricity.RadiatorBeam.RadiatorBeamBlock;
 import com.vsdguzman.powergridantenna.PowerGridAntenna;
-import com.vsdguzman.powergridantenna.core.ModBlocks;
+import com.vsdguzman.powergridantenna.Collections.ModBlocks;
 import net.minecraft.data.PackOutput;
-import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
-import net.neoforged.neoforge.registries.DeferredBlock;
 
 public class PowerGridAntennaBlockStateProvider extends BlockStateProvider {
     public PowerGridAntennaBlockStateProvider(PackOutput output, ExistingFileHelper existingFileHelper) {
@@ -43,5 +41,9 @@ public class PowerGridAntennaBlockStateProvider extends BlockStateProvider {
                 .modelForState().modelFile(connected).addModel();
 
         simpleBlockItem(ModBlocks.RADIATOR_BEAM.get(), unconnected);
+
+        model = models().getExistingFile(modLoc("block/telegraph"));
+        horizontalBlock(ModBlocks.TELEGRAPH.get(), model);
+        simpleBlockItem(ModBlocks.TELEGRAPH.get(), model);
     }
 }

@@ -1,6 +1,7 @@
 package com.vsdguzman.powergridantenna.core;
 
 import com.mojang.serialization.Codec;
+import com.vsdguzman.powergridantenna.Collections.ModAttachments;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 

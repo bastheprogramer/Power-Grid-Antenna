@@ -1,9 +1,10 @@
-package com.vsdguzman.powergridantenna.core;
+package com.vsdguzman.powergridantenna.Collections;
 
 import com.vsdguzman.powergridantenna.Electricity.AntennaController.AntennaControllerBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.function.Supplier;
@@ -23,6 +24,14 @@ public class ModBlockEntities {
                     ).build(null)
             );
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AntennaControllerBlockEntity>> TELEGRAPH =
+            BLOCK_ENTITY_TYPES.register(
+                    ModBlocks.TELEGRAPH_REGISTRY_NAME,
+                    () -> BlockEntityType.Builder.of(
+                            AntennaControllerBlockEntity::new,
+                            ModBlocks.TELEGRAPH.get()
+                    ).build(null)
+            );
     public static void register(IEventBus eventBus) {
         BLOCK_ENTITY_TYPES.register(eventBus);
     }

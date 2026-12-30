@@ -4,8 +4,8 @@ import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.INamedIc
 import com.simibubi.create.foundation.gui.AllIcons;
 import net.createmod.catnip.lang.Lang;
 
-import static com.vsdguzman.powergridantenna.core.ModIcons.RECEIVER_ICON;
-import static com.vsdguzman.powergridantenna.core.ModIcons.TRANSMITTER_ICON;
+import static com.vsdguzman.powergridantenna.Collections.ModIcons.RECEIVER_ICON;
+import static com.vsdguzman.powergridantenna.Collections.ModIcons.TRANSMITTER_ICON;
 
 public enum AntennaMode implements INamedIconOptions {
     RECEIVER(RECEIVER_ICON),

@@ -1,4 +1,4 @@
-package com.vsdguzman.powergridantenna.core;
+package com.vsdguzman.powergridantenna.Collections;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;

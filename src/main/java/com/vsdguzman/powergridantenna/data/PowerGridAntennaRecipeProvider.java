@@ -2,7 +2,7 @@ package com.vsdguzman.powergridantenna.data;
 
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
-import com.vsdguzman.powergridantenna.core.ModBlocks;
+import com.vsdguzman.powergridantenna.Collections.ModBlocks;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
