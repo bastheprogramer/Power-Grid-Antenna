@@ -16,8 +16,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.state.BlockState;
 import org.patryk3211.powergrid.electricity.base.ElectricBlockEntity;
 import org.patryk3211.powergrid.electricity.base.ThermalBehaviour;
+import org.patryk3211.powergrid.electricity.sim.node.FloatingNode;
 import org.patryk3211.powergrid.electricity.sim.node.OwnedFloatingNode;
-import org.patryk3211.powergrid.electricity.sim.node.VoltageSourceCoupling;
+import org.patryk3211.powergrid.electricity.sim.node.ProvidedVoltageSourceCoupling;
 
 import java.util.List;
 
@@ -28,7 +29,7 @@ public class AntennaControllerBlockEntity extends ElectricBlockEntity implements
 
     private Antenna antenna;
     private ScrollOptionBehaviour<AntennaMode> modeBehaviour;
-    private VoltageSourceCoupling receiverSource;
+    private ProvidedVoltageSourceCoupling receiverSource;
     private ThermalBehaviour thermal;
     private int radiatorHeight = 0;
 
@@ -82,13 +83,12 @@ public class AntennaControllerBlockEntity extends ElectricBlockEntity implements
                     SMALL_POWER_RESISTANCE
             );
 
-            double signalPower = isReceiver
-                    ? calculateExcessVoltagePower(
+            double signalPower = isReceiver ?
+                    0.0 : calculateExcessVoltagePower(
                     signalVoltage,
                     MAX_SIGNAL_VOLTAGE,
                     LARGE_POWER_RESISTANCE
-            )
-                    : 0.0;
+                    );
 
             double frequencyPower = calculateExcessVoltagePower(
                     freqVoltage,
@@ -105,66 +105,27 @@ public class AntennaControllerBlockEntity extends ElectricBlockEntity implements
             return positivePower + signalPower + frequencyPower + efficiencyLoss;
         }
 
-    @Override
-    public void buildCircuit(CircuitBuilder circuitBuilder) {
-        circuitBuilder.setTerminalCount(4);
-
-        // When voltage goes up in frequency, The power use goes up and gives more distance due to d-time absorption
-        circuitBuilder.connect(
-                SMALL_POWER_RESISTANCE,
-                circuitBuilder.terminalNode(AntennaControllerBlock.POSITIVE),
-                circuitBuilder.terminalNode(AntennaControllerBlock.GROUND)
-        );
-
-
-        if (modeBehaviour != null &&
-                modeBehaviour.get() == AntennaMode.TRANSMITTER) {
-
-            circuitBuilder.connect(
-                    LARGE_POWER_RESISTANCE,
-                    circuitBuilder.terminalNode(AntennaControllerBlock.SIGNAL),
-                    circuitBuilder.terminalNode(AntennaControllerBlock.GROUND)
-            );
-
-            receiverSource = null;
-            circuitBuilder.connect(
-                    LARGE_POWER_RESISTANCE,
-                    circuitBuilder.terminalNode(AntennaControllerBlock.FREQUENCY),
-                    circuitBuilder.terminalNode(AntennaControllerBlock.GROUND)
-            );
-        } else {
-            receiverSource = circuitBuilder.addInternalNode(
-                    VoltageSourceCoupling.class,
-                    circuitBuilder.terminalNode(AntennaControllerBlock.SIGNAL),
-                    circuitBuilder.terminalNode(AntennaControllerBlock.GROUND),
-                    0.5f
-            );
-            circuitBuilder.connect(
-                    SMALL_POWER_RESISTANCE,
-                    circuitBuilder.terminalNode(AntennaControllerBlock.FREQUENCY),
-                    circuitBuilder.terminalNode(AntennaControllerBlock.GROUND)
-            );
-        }
-    }
-
-    @Override
-    public void onLoad() {
-        super.onLoad();
+    public void updateHeight() {
         if (this.level == null) return;
         if (this.level.isClientSide) return;
-        updateHeight();
 
-        AntennaRegistry antennaRegistry = AntennaRegistry.get(this.level);
-        Antenna existingAntenna = antennaRegistry.getAntennaFromPosition(this.worldPosition);
-        if (existingAntenna == null) {
-            Antenna newAntenna = new Antenna(this.worldPosition);
-            antennaRegistry.registerAntenna(newAntenna);
-            setAntenna(newAntenna);
-        } else {
-            setAntenna(existingAntenna);
+        int height = 0;
+        BlockPos pos = this.getBlockPos().above();
+        BlockState state = this.level.getBlockState(pos);
+        while (state.getBlock() instanceof RadiatorBeamBlock) {
+            if (!state.getValue(RadiatorBeamBlock.CONNECTED)) {
+                break;
+            }
+            height++;
+            pos = pos.above();
+            state = this.level.getBlockState(pos);
         }
 
-        this.antenna.setTransmitting(modeBehaviour.get() == AntennaMode.TRANSMITTER);
+
+        if (height != radiatorHeight) {
+            radiatorHeight = height;
+            sendData();
+        }
     }
 
     private void handleTransmitter(double signalVoltage, double freqVoltage, double positiveVoltage) {
@@ -178,6 +139,7 @@ public class AntennaControllerBlockEntity extends ElectricBlockEntity implements
         this.antenna.frequencyKHz = frequency;
         this.antenna.signalBoost = calculateVoltagePenalty(positiveVoltage) * calculateHightGain();
     }
+
     private void handleReceiver(double freqVoltage, double positiveVoltage) {
         if (this.antenna == null) return;
 
@@ -192,9 +154,8 @@ public class AntennaControllerBlockEntity extends ElectricBlockEntity implements
             return;
         }
 
-        receiverSource.setVoltage(receivedVoltage);
+        receiverSource.setVoltage(positiveVoltage - receivedVoltage);
     }
-
     @Override
     public void tick() {
         super.tick();
@@ -227,29 +188,71 @@ public class AntennaControllerBlockEntity extends ElectricBlockEntity implements
 
         syncDisplayValues(this.antenna.frequencyKHz, this.antenna.signalBoost);
     }
+    @Override
+    public void buildCircuit(CircuitBuilder circuitBuilder) {
+        circuitBuilder.setTerminalCount(4);
+
+        FloatingNode positive = circuitBuilder.terminalNode(AntennaControllerBlock.POSITIVE);
+        FloatingNode ground = circuitBuilder.terminalNode(AntennaControllerBlock.GROUND);
+        FloatingNode signal = circuitBuilder.terminalNode(AntennaControllerBlock.SIGNAL);
+        FloatingNode frequency = circuitBuilder.terminalNode(AntennaControllerBlock.FREQUENCY);
+        // When voltage goes up in frequency, The power use goes up and gives more distance due to d-time absorption
+        circuitBuilder.connect(
+                SMALL_POWER_RESISTANCE,
+                positive,
+                ground
+        );
 
 
-    public void updateHeight() {
+        if (modeBehaviour != null &&
+                modeBehaviour.get() == AntennaMode.TRANSMITTER) {
+
+            circuitBuilder.connect(
+                    LARGE_POWER_RESISTANCE,
+                    signal,
+                    ground
+            );
+
+            receiverSource = null;
+            circuitBuilder.connect(
+                    LARGE_POWER_RESISTANCE,
+                    frequency,
+                    ground
+            );
+        } else {
+            receiverSource = new ProvidedVoltageSourceCoupling(
+                    positive,
+                    signal,
+                    0.5f,
+                    0.5f
+            );
+
+            circuitBuilder.add(receiverSource);
+            circuitBuilder.connect(
+                    SMALL_POWER_RESISTANCE,
+                    frequency,
+                    ground
+            );
+        }
+    }
+    @Override
+    public void onLoad() {
+        super.onLoad();
         if (this.level == null) return;
         if (this.level.isClientSide) return;
+        updateHeight();
 
-        int height = 0;
-        BlockPos pos = this.getBlockPos().above();
-        BlockState state = this.level.getBlockState(pos);
-        while (state.getBlock() instanceof RadiatorBeamBlock) {
-            if (!state.getValue(RadiatorBeamBlock.CONNECTED)) {
-               break;
-            }
-            height++;
-            pos = pos.above();
-            state = this.level.getBlockState(pos);
+        AntennaRegistry antennaRegistry = AntennaRegistry.get(this.level);
+        Antenna existingAntenna = antennaRegistry.getAntennaFromPosition(this.worldPosition);
+        if (existingAntenna == null) {
+            Antenna newAntenna = new Antenna(this.worldPosition);
+            antennaRegistry.registerAntenna(newAntenna);
+            setAntenna(newAntenna);
+        } else {
+            setAntenna(existingAntenna);
         }
 
-
-        if (height != radiatorHeight) {
-            radiatorHeight = height;
-            sendData();
-        }
+        this.antenna.setTransmitting(modeBehaviour.get() == AntennaMode.TRANSMITTER);
     }
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
@@ -268,11 +271,7 @@ public class AntennaControllerBlockEntity extends ElectricBlockEntity implements
             if (this.level != null && !this.level.isClientSide) {
                 // Update your antenna state
                 if (this.antenna != null) {
-                    if (newMode == AntennaMode.TRANSMITTER) {
-                        this.antenna.setTransmitting(true);
-                    } else {
-                        this.antenna.setTransmitting(false);
-                    }
+                    this.antenna.setTransmitting(newMode == AntennaMode.TRANSMITTER);
                 }
                 this.electricBehaviour.rebuildCircuit(false);
 
